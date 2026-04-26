@@ -1,0 +1,57 @@
+.pie-config {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pie-config__tabs {
+  flex-shrink: 0;
+}
+
+.pie-config__panel {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-03) 0;
+}
+
+.pie-config__section {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-04);
+  padding: var(--spacing-04) var(--spacing-05);
+}
+
+.pie-config__series-row {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-03);
+  padding: var(--spacing-04);
+  border: var(--fds-border-subtle);
+  border-radius: var(--global-border-radius-large);
+  background: var(--background-default-subtle);
+}
+
+.pie-config__series-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pie-config__row-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-03);
+  padding-top: var(--spacing-02);
+}
+
+.pie-config__add-chart-row {
+  display: flex;
+  justify-content: flex-start;
+  padding: var(--spacing-04) var(--spacing-05);
+}

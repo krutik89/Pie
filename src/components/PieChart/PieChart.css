@@ -1,0 +1,85 @@
+.pie-chart {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Card header wrapper */
+.pie-chart__card-header {
+  padding: var(--spacing-04) var(--spacing-05);
+  border-bottom: var(--fds-border-subtle);
+  display: flex;
+  align-items: center;
+}
+
+/* Selector container — positions the dropdown */
+.pie-chart__selector {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Native button reset + styled with tokens */
+.pie-chart__selector-trigger {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+  cursor: pointer;
+  padding: var(--spacing-02) var(--spacing-03);
+  border-radius: var(--global-border-radius-medium);
+  color: var(--text-default-primary);
+  transition: background 120ms ease;
+}
+
+.pie-chart__selector-trigger:hover {
+  background: var(--background-secondary-hover-light);
+}
+
+.pie-chart__chevron {
+  color: var(--text-default-secondary);
+  transition: transform 150ms ease;
+  flex-shrink: 0;
+}
+
+.pie-chart__chevron--open {
+  transform: rotate(180deg);
+}
+
+/* Dropdown panel */
+.pie-chart__dropdown {
+  position: absolute;
+  top: calc(100% + var(--spacing-02));
+  left: 0;
+  z-index: var(--global-z-index-dropdown);
+  min-width: 180px;
+  border-radius: var(--global-border-radius-large);
+  box-shadow: var(--fds-shadow-md);
+  background: var(--background-default-intense);
+  border: var(--fds-border-default);
+  overflow: hidden;
+}
+
+/* Chart body */
+.pie-chart__body {
+  flex: 1;
+  min-height: 0;
+}
+
+.pie-chart__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 260px;
+}
+
+/* Bare variant (no card) */
+.pie-chart--bare {
+  padding: var(--spacing-05);
+  background: var(--background-default-intense);
+  border-radius: var(--global-border-radius-large);
+}
+
+.pie-chart__bare-header {
+  margin-bottom: var(--spacing-04);
+}
