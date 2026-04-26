@@ -8,6 +8,7 @@ import {
   Spinner,
   DropdownMenu,
   ActionListItem,
+  DatePicker,
   useClickOutside,
 } from '@faclon-labs/design-sdk';
 import { PieChartUIConfig, DataEntry, WidgetEvent } from '../../iosense-sdk/types';
@@ -36,6 +37,11 @@ function getValueAtPath(obj: unknown, path: string): string | number | null {
 export function PieChart({ config, data, onEvent }: PieChartProps) {
   const [activeChartIdx, setActiveChartIdx] = useState(0);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [dateRange, setDateRange] = useState<{ start: Date; end: Date } | null>(() => {
+    const end = new Date();
+    const start = new Date(end.getTime() - 86_400_000);
+    return { start, end };
+  });
   const selectorRef = useRef<HTMLDivElement>(null);
 
   useClickOutside(selectorRef as React.RefObject<HTMLElement>, () => setDropdownOpen(false));
@@ -43,6 +49,20 @@ export function PieChart({ config, data, onEvent }: PieChartProps) {
   useEffect(() => {
     if (activeChartIdx >= config.charts.length) setActiveChartIdx(0);
   }, [config.charts.length, activeChartIdx]);
+
+  function handleRangeChange(value: { start: Date; end: Date } | null) {
+    setDateRange(value);
+    if (value) {
+      onEvent({
+        type: 'TIME_CHANGE',
+        payload: {
+          startTime: String(value.start.getTime()),
+          endTime: String(value.end.getTime()),
+          periodicity: 'minute',
+        },
+      });
+    }
+  }
 
   const isLoading = data.length === 0;
   const { charts, style } = config;
@@ -131,7 +151,7 @@ export function PieChart({ config, data, onEvent }: PieChartProps) {
             <DropdownMenu>
               {charts.map((c, i) => (
                 <ActionListItem
-                  key={c._id}
+                  id={c._id}
                   contentType="Item"
                   title={c.name || `Chart ${i + 1}`}
                   isSelected={i === safeIdx}
@@ -156,10 +176,22 @@ export function PieChart({ config, data, onEvent }: PieChartProps) {
     </div>
   );
 
+  const datePicker = (
+    <DatePicker
+      mode="range"
+      rangeValue={dateRange}
+      onRangeChange={handleRangeChange}
+      placeholder="Select range"
+    />
+  );
+
   if (!style.card.wrapInCard) {
     return (
       <div className="pie-chart pie-chart--bare">
-        <div className="pie-chart__bare-header">{titleContent}</div>
+        <div className="pie-chart__bare-header">
+          {titleContent}
+          <div className="pie-chart__date-picker">{datePicker}</div>
+        </div>
         {chartBody}
       </div>
     );
@@ -171,6 +203,7 @@ export function PieChart({ config, data, onEvent }: PieChartProps) {
         header={
           <div className="pie-chart__card-header">
             {titleContent}
+            <div className="pie-chart__date-picker">{datePicker}</div>
           </div>
         }
         body={<CardBody>{chartBody}</CardBody>}

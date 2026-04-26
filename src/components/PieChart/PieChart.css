@@ -11,6 +11,13 @@
   border-bottom: var(--fds-border-subtle);
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-03);
+}
+
+.pie-chart__date-picker {
+  flex-shrink: 0;
+  min-width: 220px;
 }
 
 /* Selector container — positions the dropdown */
@@ -82,4 +89,8 @@
 
 .pie-chart__bare-header {
   margin-bottom: var(--spacing-04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-03);
 }

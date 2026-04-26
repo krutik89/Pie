@@ -184,7 +184,7 @@ export function PieChartConfiguration({ envelope, onChange }: PieChartConfigurat
           <Accordion mode="multiple" defaultExpandedKeys={charts.map((c) => c._id)}>
             {charts.map((chart, chartIdx) => (
               <AccordionItem
-                key={chart._id}
+                id={chart._id}
                 title={chart.name || `Chart ${chartIdx + 1}`}
                 value={chart._id}
               >
@@ -201,7 +201,7 @@ export function PieChartConfiguration({ envelope, onChange }: PieChartConfigurat
 
                   {/* Slices */}
                   {chart.series.map((s, seriesIdx) => (
-                    <div key={s._id} className="pie-config__series-row">
+                    <div id={s._id} className="pie-config__series-row">
                       <div className="pie-config__series-header">
                         <span className="BodySmallSemibold">Slice {seriesIdx + 1}</span>
                         <IconButton
